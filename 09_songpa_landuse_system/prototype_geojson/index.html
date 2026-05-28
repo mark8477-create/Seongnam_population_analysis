@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>송파구 토지이용 열람 및 공간분석 시스템</title>
+    <link href="./vendor/maplibre/maplibre-gl.css?v=local-1" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/styles.css?v=20260527-3" />
+  </head>
+  <body>
+    <aside class="panel panel-left">
+      <header>
+        <h1>송파구 공간분석</h1>
+        <p>토지이용 · 건축물 · 인구가구</p>
+      </header>
+
+      <section>
+        <h2>레이어</h2>
+        <label><input type="checkbox" id="parcelToggle" /> 필지</label>
+        <label><input type="checkbox" id="censusPopToggle" checked /> 집계구 인구</label>
+        <label><input type="checkbox" id="censusHouseToggle" /> 집계구 가구</label>
+        <label><input type="checkbox" id="gridToggle" /> 500m 격자</label>
+      </section>
+
+      <section>
+        <h2>필지 색상</h2>
+        <div class="segmented">
+          <button id="useMode" class="active" type="button">주용도</button>
+          <button id="zoningMode" type="button">용도지역</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>색상 기준</h2>
+        <div id="legend" class="legend"></div>
+      </section>
+
+      <section>
+        <h2>필터</h2>
+        <label for="zoningFilter">용도지역</label>
+        <select id="zoningFilter"></select>
+        <label for="useFilter">대표 주용도</label>
+        <select id="useFilter"></select>
+        <label for="populationRange">최소 인구 <span id="populationValue">0</span></label>
+        <input id="populationRange" type="range" min="0" max="1000" value="0" step="10" />
+        <label for="householdRange">최소 가구 <span id="householdValue">0</span></label>
+        <input id="householdRange" type="range" min="0" max="600" value="0" step="10" />
+      </section>
+
+      <section>
+        <h2>투명도</h2>
+        <label for="parcelOpacity">필지 <span id="parcelOpacityValue">70%</span></label>
+        <input id="parcelOpacity" type="range" min="0" max="100" value="70" />
+        <label for="censusOpacity">집계구 <span id="censusOpacityValue">55%</span></label>
+        <input id="censusOpacity" type="range" min="0" max="100" value="55" />
+        <label for="gridOpacity">격자 <span id="gridOpacityValue">50%</span></label>
+        <input id="gridOpacity" type="range" min="0" max="100" value="50" />
+      </section>
+    </aside>
+
+    <main id="map"></main>
+    <div id="status" class="status">데이터를 불러오는 중입니다.</div>
+
+    <aside class="panel panel-right">
+      <section class="summary-grid">
+        <article>
+          <span>필지</span>
+          <strong id="parcelCount">-</strong>
+        </article>
+        <article>
+          <span>인구</span>
+          <strong id="populationTotal">-</strong>
+        </article>
+        <article>
+          <span>가구</span>
+          <strong id="householdTotal">-</strong>
+        </article>
+        <article>
+          <span>건축물</span>
+          <strong id="buildingTotal">-</strong>
+        </article>
+      </section>
+
+      <section>
+        <h2>대표 주용도</h2>
+        <canvas id="useChart"></canvas>
+      </section>
+
+      <section>
+        <h2>용도지역별 필지</h2>
+        <canvas id="zoningChart"></canvas>
+      </section>
+
+      <section>
+        <h2>용도별 연면적 비율</h2>
+        <canvas id="floorChart"></canvas>
+      </section>
+    </aside>
+
+    <script src="./vendor/maplibre/maplibre-gl.js?v=local-1"></script>
+    <script src="./vendor/chartjs/chart.umd.min.js?v=local-1"></script>
+    <script src="./data_bundle.js?v=20260527-2"></script>
+    <script src="./src/main.js?v=20260527-4"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "landuse_songpa_features": 31153,
+  "building_rows": 22298,
+  "building_rows_with_pnu": 22298,
+  "building_summary_rows": 19582,
+  "building_summary_pnu_matched_to_landuse": 19535,
+  "unmapped_building_dongs": [],
+  "census_features": 1278,
+  "census_population_total": 628648,
+  "census_households_total": 267817,
+  "grid_features_intersecting_songpa": 174,
+  "grid_population_total": 733933
+}
